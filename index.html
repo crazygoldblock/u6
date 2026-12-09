@@ -15,11 +15,11 @@ label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,selec
 .notice{padding:11px 13px;border-radius:9px;background:#f0f4ff;color:#2948ad;font-size:13px;margin:12px 0}.notice.error{background:#fff0f0;color:var(--red)}.notice.success{background:#eaf8f1;color:var(--green)}
 .booklist{display:grid;gap:10px}.book{border:1px solid var(--line);border-radius:11px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.book strong{display:block}.book small{color:var(--muted)}
 .tag{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700;background:#edf1ff;color:#2948ad;white-space:nowrap}.tag.ok{background:#eaf8f1;color:var(--green)}.tag.no{background:#fff0f0;color:var(--red)}
-.loan{border-top:1px solid var(--line);padding:14px 0}.loan:first-child{border-top:0;padding-top:0}.loanhead{display:flex;justify-content:space-between;gap:10px}.loan p{margin:5px 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions .btn{margin-top:8px;padding:7px 10px;font-size:12px}.empty{color:var(--muted);font-size:13px;padding:15px 0}.footer{text-align:center;color:#8a94a6;font-size:12px;margin:28px 0}
+.loan{border-top:1px solid var(--line);padding:14px 0}.loan:first-child{border-top:0;padding-top:0}.loanhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.loan p{margin:5px 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions .btn{margin-top:8px;padding:7px 10px;font-size:12px}.empty{color:var(--muted);font-size:13px;padding:15px 0}.footer{text-align:center;color:#8a94a6;font-size:12px;margin:28px 0}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:11px}}
 </style></head>
 <body>
-<header><div class="brand">📚 Knihovna <small>DEMO VÝPŮJČNÍHO SYSTÉMU · TO-BE PROCES</small></div><div style="font-size:12px;color:#c5d2e8">Prototyp pro Ú6 · data se ukládají v tomto prohlížeči</div></header>
+<header><div class="brand">📚 Knihovna <small>DEMO VÝPŮJČNÍHO SYSTÉMU · TO-BE PROCES</small></div><div style="font-size:12px;color:#c5d2e8">Prototyp pro Ú6 · data se resetují po obnovení stránky</div></header>
 <main>
 <section class="intro"><div><h1>Výpůjčky knih</h1><div class="muted">Požádejte o knihu, sledujte její přípravu a dokončete výpůjčku.</div></div><button class="btn secondary" id="reset">Obnovit demonstrační data</button></section>
 <div class="stats"><div class="stat"><b id="countActive">0</b><span>Aktivní žádosti a výpůjčky</span></div><div class="stat"><b id="countReady">0</b><span>Připraveno k vyzvednutí</span></div><div class="stat"><b id="countDone">0</b><span>Dokončené výpůjčky</span></div></div>
@@ -45,12 +45,11 @@ const books=[
 ];
 const seed=[
 {id:1,reader:"Alex Čtenář",email:"alex@example.cz",book:"Malý princ",source:"local",status:"ready"},
-{id:2,reader:"Eva Modelová",email:"eva@example.cz",book:"Babička",source:"mvs",status:"requested"},
-{id:3,reader:"Petr Test",email:"petr@example.cz",book:"Duna",source:"none",status:"rejected"}
+{id:2,reader:"Eva Modelová",email:"eva@example.cz",book:"Babička",source:"mvs",status:"requested"}
 ];
-let loans;
-try{loans=JSON.parse(localStorage.getItem("libraryLoans"))||structuredClone(seed)}catch{loans=structuredClone(seed)}
-function save(){localStorage.setItem("libraryLoans",JSON.stringify(loans));render()}
+// Výchozí demonstrační data se načtou při každém otevření nebo obnovení stránky.
+let loans=structuredClone(seed);
+function save(){render()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const labels={requested:"Čeká na dodání z MVS",ready:"Připraveno k vyzvednutí",borrowed:"Vypůjčeno — čeká na vrácení",returned:"Vráceno a zaevidováno",rejected:"Žádost zamítnuta"};
 function activeForBook(bookTitle){return loans.some(l=>l.book===bookTitle&&["requested","ready","borrowed"].includes(l.status))}
