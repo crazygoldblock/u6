@@ -61,7 +61,9 @@ if(book.mvs)return {available:true,label:"Dostupná přes MVS"};
 return {available:false,label:"Nedostupná"};
 }
 function render(){
-document.getElementById("book").innerHTML=books.map(b=>{const a=availability(b);return '<option value="'+b.id+'" '+(!a.available?'disabled':'')+'>'+b.title+' — '+b.author+(a.available?'':' (nedostupná)')+'</option>'}).join("");
+const firstAvailable=books.find(b=>availability(b).available);
+document.getElementById("book").innerHTML=books.map(b=>{const a=availability(b);return '<option value="'+b.id+'" '+(!a.available?'disabled':'')+(b===firstAvailable?' selected':'')+'>'+b.title+' — '+b.author+(a.available?'':' (nedostupná)')+'</option>'}).join("");
+document.getElementById("book").disabled=!firstAvailable;
 document.getElementById("catalog").innerHTML=books.map(b=>{const a=availability(b);return '<div class="book"><div><strong>'+b.title+'</strong><small>'+b.author+'</small></div><span class="tag '+(a.available?'ok':'no')+'">'+a.label+'</span></div>'}).join("");
 document.getElementById("loans").innerHTML=loans.length?loans.slice().reverse().map(l=>'<div class="loan"><div class="loanhead"><div><strong>'+esc(l.book)+'</strong><p>'+esc(l.reader)+' · '+esc(l.email)+'</p></div><span class="tag '+(l.status==="ready"||l.status==="returned"?"ok":l.status==="rejected"?"no":"")+'">'+labels[l.status]+'</span></div><div class="actions">'+(l.status==="ready"?'<button class="btn" onclick="advance('+l.id+',\'borrowed\')">Potvrdit vyzvednutí</button>':'')+(l.status==="borrowed"?'<button class="btn" onclick="advance('+l.id+',\'returned\')">Zaevidovat vrácení</button>':'')+(l.status==="requested"?'<button class="btn" onclick="advance('+l.id+',\'ready\')">Potvrdit příjem z MVS</button>':'')+(l.status==="returned"?'<button class="btn danger" onclick="removeLoan('+l.id+')">Odstranit žádost</button>':'')+'</div></div>').join(""):'<div class="empty">Zatím zde nejsou žádné žádosti.</div>';
 document.getElementById("countActive").textContent=loans.filter(l=>!["returned","rejected"].includes(l.status)).length;
