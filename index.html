@@ -1,406 +1,88 @@
 <!doctype html>
 <html lang="cs">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#172b4d">
-    <title>Knihovna — výpůjční systém</title>
-    <style>
-        :root {
-            --ink: #172b4d;
-            --muted: #667085;
-            --line: #e6eaf0;
-            --paper: #f5f7fb;
-            --blue: #3157d5;
-            --green: #16845b;
-            --red: #c34242
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: var(--paper);
-            color: #202939;
-            font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif
-        }
-
-        header {
-            background: var(--ink);
-            color: white;
-            padding: 25px max(22px, calc((100vw - 1120px)/2));
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap
-        }
-
-        .brand {
-            font-size: 21px;
-            font-weight: 750
-        }
-
-        .brand small {
-            display: block;
-            color: #b9c8e3;
-            font-size: 12px;
-            font-weight: 500
-        }
-
-        main {
-            max-width: 1120px;
-            margin: 28px auto;
-            padding: 0 20px
-        }
-
-        .intro {
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            align-items: end;
-            margin-bottom: 22px
-        }
-
-        .intro h1 {
-            font-size: 28px;
-            margin: 0 0 5px
-        }
-
-        .muted {
-            color: var(--muted)
-        }
-
-        .layout {
-            display: grid;
-            grid-template-columns: 1.15fr .85fr;
-            gap: 20px
-        }
-
-        .panel {
-            background: white;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 21px;
-            box-shadow: 0 4px 16px #172b4d08
-        }
-
-        .panel h2 {
-            font-size: 17px;
-            margin: 0 0 16px
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 20px
-        }
-
-        .stat {
-            background: white;
-            border: 1px solid var(--line);
-            border-radius: 13px;
-            padding: 14px
-        }
-
-        .stat b {
-            font-size: 24px;
-            display: block;
-            color: var(--ink)
-        }
-
-        .stat span {
-            font-size: 12px;
-            color: var(--muted)
-        }
-
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 650;
-            margin: 12px 0 6px
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1px solid #d5dce7;
-            border-radius: 9px;
-            font: inherit;
-            background: white;
-            color: #202939
-        }
-
-        input:focus,
-        select:focus {
-            outline: 3px solid #3157d522;
-            border-color: var(--blue)
-        }
-
-        .row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px
-        }
-
-        .btn {
-            border: 0;
-            border-radius: 9px;
-            padding: 11px 15px;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            background: var(--blue);
-            color: white;
-            margin-top: 15px
-        }
-
-        .btn.secondary {
-            background: #edf1ff;
-            color: #2948ad
-        }
-
-        .notice {
-            padding: 11px 13px;
-            border-radius: 9px;
-            background: #f0f4ff;
-            color: #2948ad;
-            font-size: 13px;
-            margin: 12px 0
-        }
-
-        .notice.error {
-            background: #fff0f0;
-            color: var(--red)
-        }
-
-        .notice.success {
-            background: #eaf8f1;
-            color: var(--green)
-        }
-
-        .booklist {
-            display: grid;
-            gap: 10px
-        }
-
-        .book {
-            border: 1px solid var(--line);
-            border-radius: 11px;
-            padding: 13px;
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            align-items: center
-        }
-
-        .book strong {
-            display: block
-        }
-
-        .book small {
-            color: var(--muted)
-        }
-
-        .tag {
-            display: inline-block;
-            border-radius: 20px;
-            padding: 4px 8px;
-            font-size: 11px;
-            font-weight: 700;
-            background: #edf1ff;
-            color: #2948ad;
-            white-space: nowrap
-        }
-
-        .tag.ok {
-            background: #eaf8f1;
-            color: var(--green)
-        }
-
-        .tag.no {
-            background: #fff0f0;
-            color: var(--red)
-        }
-
-        .loan {
-            border-top: 1px solid var(--line);
-            padding: 14px 0
-        }
-
-        .loan:first-child {
-            border-top: 0;
-            padding-top: 0
-        }
-
-        .loanhead {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px
-        }
-
-        .loan p {
-            margin: 5px 0;
-            color: var(--muted);
-            font-size: 13px
-        }
-
-        .actions {
-            display: flex;
-            gap: 7px;
-            flex-wrap: wrap
-        }
-
-        .actions .btn {
-            margin-top: 8px;
-            padding: 7px 10px;
-            font-size: 12px
-        }
-
-        .empty {
-            color: var(--muted);
-            font-size: 13px;
-            padding: 15px 0
-        }
-
-        .footer {
-            text-align: center;
-            color: #8a94a6;
-            font-size: 12px;
-            margin: 28px 0
-        }
-
-        @media(max-width:780px) {
-            .layout {
-                grid-template-columns: 1fr
-            }
-
-            .intro {
-                align-items: start;
-                flex-direction: column
-            }
-
-            .row {
-                grid-template-columns: 1fr
-            }
-        }
-    </style>
-</head>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b4d">
+<title>Knihovna — výpůjční systém</title>
+<style>
+:root{--ink:#172b4d;--muted:#667085;--line:#e6eaf0;--paper:#f5f7fb;--blue:#3157d5;--green:#16845b;--red:#c34242}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#202939;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:white;padding:25px max(22px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.brand{font-size:21px;font-weight:750}.brand small{display:block;color:#b9c8e3;font-size:12px;font-weight:500}
+main{max-width:1120px;margin:28px auto;padding:0 20px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.intro h1{font-size:28px;margin:0 0 5px}.muted{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 4px 16px #172b4d08}.panel h2{font-size:17px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{font-size:24px;display:block;color:var(--ink)}.stat span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select{width:100%;padding:11px 12px;border:1px solid #d5dce7;border-radius:9px;font:inherit;background:white;color:#202939}input:focus,select:focus{outline:3px solid #3157d522;border-color:var(--blue)}
+.btn{border:0;border-radius:9px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:white;margin-top:15px}.btn.secondary{background:#edf1ff;color:#2948ad}.btn.danger{background:#fff0f0;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.notice{padding:11px 13px;border-radius:9px;background:#f0f4ff;color:#2948ad;font-size:13px;margin:12px 0}.notice.error{background:#fff0f0;color:var(--red)}.notice.success{background:#eaf8f1;color:var(--green)}
+.booklist{display:grid;gap:10px}.book{border:1px solid var(--line);border-radius:11px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.book strong{display:block}.book small{color:var(--muted)}
+.tag{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700;background:#edf1ff;color:#2948ad;white-space:nowrap}.tag.ok{background:#eaf8f1;color:var(--green)}.tag.no{background:#fff0f0;color:var(--red)}
+.loan{border-top:1px solid var(--line);padding:14px 0}.loan:first-child{border-top:0;padding-top:0}.loanhead{display:flex;justify-content:space-between;gap:10px}.loan p{margin:5px 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions .btn{margin-top:8px;padding:7px 10px;font-size:12px}.empty{color:var(--muted);font-size:13px;padding:15px 0}.footer{text-align:center;color:#8a94a6;font-size:12px;margin:28px 0}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:11px}}
+</style></head>
 <body>
-    <main>
-        <section class="intro">
-            <div>
-                <h1>Výpůjčky knih</h1>
-                <div class="muted">Požádejte o knihu, sledujte její přípravu a dokončete výpůjčku.</div>
-            </div><button class="btn secondary" id="reset">Obnovit demonstrační data</button>
-        </section>
-        <div class="stats">
-            <div class="stat"><b id="countActive">0</b><span>Aktivní žádosti a výpůjčky</span></div>
-            <div class="stat"><b id="countReady">0</b><span>Připraveno k vyzvednutí</span></div>
-            <div class="stat"><b id="countDone">0</b><span>Dokončené výpůjčky</span></div>
-        </div>
-        <div class="layout">
-            <section class="panel">
-                <h2>1. Nová žádost o výpůjčku</h2>
-                <form id="requestForm">
-                    <label for="reader">Jméno čtenáře</label><input id="reader" required minlength="2"
-                        placeholder="Např. Jana Nováková"><label for="email">E-mail pro notifikace</label><input
-                        id="email" type="email" required placeholder="jana@example.cz"><label for="book">Vyberte
-                        knihu</label><select id="book" required></select>
-                    
-                    <button class="btn" type="submit">Odeslat validovanou žádost</button>
-                    <div id="formMessage" aria-live="polite"></div>
-                </form>
-            </section>
-            <section class="panel">
-                <h2>2. Katalog knih</h2>
-                <div class="booklist" id="catalog"></div>
-            </section>
-        </div>
-        <section class="panel" style="margin-top:20px">
-            <h2>3. Přehled žádostí a výpůjček</h2>
-            <div id="loans"></div>
-        </section>
-    </main>
-    <script>
-        const books = [
-            { id: "b1", title: "Malý princ", author: "Antoine de Saint-Exupéry", local: true, mvs: true }, 
-            { id: "b2", title: "Babička", author: "Božena Němcová", local: false, mvs: true }, 
-            { id: "b3", title: "Duna", author: "Frank Herbert", local: false, mvs: false }, 
-            { id: "b4", title: "1984", author: "George Orwell", local: true, mvs: true }, 
-            { id: "b5", title: "Povídky", author: "Karel Čapek", local: false, mvs: true }
-        ];
-        const seed = [
-            { id: 1, reader: "Alex Čtenář", email: "alex@example.cz", book: "Malý princ", pickup: "Hlavní knihovna", source: "local", status: "ready" }, 
-            { id: 2, reader: "Eva Modelová", email: "eva@example.cz", book: "Babička", pickup: "Pobočka — centrum", source: "mvs", status: "requested" }, 
-            { id: 3, reader: "Petr Test", email: "petr@example.cz", book: "Duna", pickup: "Hlavní knihovna", source: "none", status: "rejected" }
-        ];
-
-        let loans; try { loans = JSON.parse(localStorage.getItem("libraryLoans")) || structuredClone(seed) } catch { loans = structuredClone(seed) }
-        
-        function save() { 
-            localStorage.setItem("libraryLoans", JSON.stringify(loans)); 
-            render() 
-        }
-        function esc(s) { 
-            return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])) 
-        }
-        
-        const labels = { requested: "Čeká na dodání z MVS", ready: "Připraveno k vyzvednutí", borrowed: "Vypůjčeno — čeká na vrácení", returned: "Vráceno a zaevidováno", rejected: "Žádost zamítnuta" };
-        function render() {
-            document.getElementById("book").innerHTML = books.map(b => '<option value="' + b.id + '">' + b.title + ' — ' + b.author + '</option>').join("");
-            document.getElementById("catalog").innerHTML = books.map(b => 
-                '<div class="book"><div><strong>' + 
-                b.title + 
-                '</strong><small>' + 
-                b.author + 
-                '</small></div><span class="tag ' + 
-                (b.local ? 'ok' : b.mvs ? '' : 'no') + '">' + 
-                (b.local ? 'Lokálně dostupná' : b.mvs ? 'Pouze přes MVS' : 'Nedostupná') + 
-                '</span></div>'
-            ).join("");
-            
-            document.getElementById("loans").innerHTML = loans.length ? loans.slice().reverse().map(l => 
-                '<div class="loan"><div class="loanhead"><div><strong>' + 
-                esc(l.book) + 
-                '</strong><p>' + 
-                esc(l.reader) + 
-                ' · ' + 
-                esc(l.email) + ' · ' + 
-                esc(l.pickup) + 
-                '</p></div><span class="tag ' + 
-                (l.status === "ready" || l.status === "returned" ? "ok" : l.status === "rejected" ? "no" : "") + 
-                '">' + 
-                labels[l.status] + 
-                '</span></div><div class="actions">' + 
-                (l.status === "ready" ? '<button class="btn" onclick="advance(' + l.id + ',\'borrowed\')">Potvrdit vyzvednutí</button>' : '') + 
-                (l.status === "borrowed" ? '<button class="btn" onclick="advance(' + l.id + ',\'returned\')">Zaevidovat vrácení</button>' : '') + 
-                (l.status === "requested" ? '<button class="btn" onclick="advance(' + l.id + ',\'ready\')">Potvrdit příjem z MVS</button>' : '') + 
-                '</div></div>'
-            ).join("") : '<div class="empty">Zatím zde nejsou žádné žádosti.</div>';
-
-            document.getElementById("countActive").textContent = loans.filter(l => !["returned", "rejected"].includes(l.status)).length; 
-            document.getElementById("countReady").textContent = loans.filter(l => l.status === "ready").length; 
-            document.getElementById("countDone").textContent = loans.filter(l => l.status === "returned").length;
-        }
-        function advance(id, status) { 
-            const l = loans.find(x => x.id === id); 
-            if (l) { 
-                l.status = status; save() 
-            } 
-        }
-        
-        document.getElementById("requestForm").addEventListener("submit", e => { 
-            
-        });
-        render();
-    </script>
-</body>
-
-</html>
+<header><div class="brand">📚 Knihovna <small>DEMO VÝPŮJČNÍHO SYSTÉMU · TO-BE PROCES</small></div><div style="font-size:12px;color:#c5d2e8">Prototyp pro Ú6 · data se ukládají v tomto prohlížeči</div></header>
+<main>
+<section class="intro"><div><h1>Výpůjčky knih</h1><div class="muted">Požádejte o knihu, sledujte její přípravu a dokončete výpůjčku.</div></div><button class="btn secondary" id="reset">Obnovit demonstrační data</button></section>
+<div class="stats"><div class="stat"><b id="countActive">0</b><span>Aktivní žádosti a výpůjčky</span></div><div class="stat"><b id="countReady">0</b><span>Připraveno k vyzvednutí</span></div><div class="stat"><b id="countDone">0</b><span>Dokončené výpůjčky</span></div></div>
+<div class="layout">
+<section class="panel"><h2>1. Nová žádost o výpůjčku</h2><form id="requestForm">
+<label for="reader">Jméno čtenáře</label><input id="reader" required minlength="2" placeholder="Např. Jana Nováková">
+<label for="email">E-mail pro notifikace</label><input id="email" type="email" required placeholder="jana@example.cz">
+<label for="book">Vyberte knihu</label><select id="book" required></select>
+<div class="notice">Před vytvořením žádosti systém ověří dostupnost titulu. Pokud je kniha již vypůjčená, rezervovaná nebo není dostupná ani přes MVS, žádost nebude vytvořena.</div>
+<button class="btn" type="submit">Odeslat novou žádost</button><div id="formMessage" aria-live="polite"></div></form></section>
+<section class="panel"><h2>2. Katalog knih</h2><div class="booklist" id="catalog"></div></section>
+</div>
+<section class="panel" style="margin-top:20px"><h2>3. Přehled žádostí a výpůjček</h2><div id="loans"></div></section>
+<div class="footer">Studijní prototyp · žádost → kontrola dostupnosti → příprava/notifikace → vyzvednutí → vrácení</div>
+</main>
+<script>
+const books=[
+{id:"b1",title:"Malý princ",author:"Antoine de Saint-Exupéry",local:true,mvs:true},
+{id:"b2",title:"Babička",author:"Božena Němcová",local:false,mvs:true},
+{id:"b3",title:"Duna",author:"Frank Herbert",local:false,mvs:false},
+{id:"b4",title:"1984",author:"George Orwell",local:true,mvs:true},
+{id:"b5",title:"Povídky",author:"Karel Čapek",local:false,mvs:true}
+];
+const seed=[
+{id:1,reader:"Alex Čtenář",email:"alex@example.cz",book:"Malý princ",source:"local",status:"ready"},
+{id:2,reader:"Eva Modelová",email:"eva@example.cz",book:"Babička",source:"mvs",status:"requested"},
+{id:3,reader:"Petr Test",email:"petr@example.cz",book:"Duna",source:"none",status:"rejected"}
+];
+let loans;
+try{loans=JSON.parse(localStorage.getItem("libraryLoans"))||structuredClone(seed)}catch{loans=structuredClone(seed)}
+function save(){localStorage.setItem("libraryLoans",JSON.stringify(loans));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const labels={requested:"Čeká na dodání z MVS",ready:"Připraveno k vyzvednutí",borrowed:"Vypůjčeno — čeká na vrácení",returned:"Vráceno a zaevidováno",rejected:"Žádost zamítnuta"};
+function activeForBook(bookTitle){return loans.some(l=>l.book===bookTitle&&["requested","ready","borrowed"].includes(l.status))}
+function availability(book){
+if(activeForBook(book.title))return {available:false,label:"Již rezervována / vypůjčena"};
+if(book.local)return {available:true,label:"Dostupná v knihovně"};
+if(book.mvs)return {available:true,label:"Dostupná přes MVS"};
+return {available:false,label:"Nedostupná"};
+}
+function render(){
+document.getElementById("book").innerHTML=books.map(b=>{const a=availability(b);return '<option value="'+b.id+'" '+(!a.available?'disabled':'')+'>'+b.title+' — '+b.author+(a.available?'':' (nedostupná)')+'</option>'}).join("");
+document.getElementById("catalog").innerHTML=books.map(b=>{const a=availability(b);return '<div class="book"><div><strong>'+b.title+'</strong><small>'+b.author+'</small></div><span class="tag '+(a.available?'ok':'no')+'">'+a.label+'</span></div>'}).join("");
+document.getElementById("loans").innerHTML=loans.length?loans.slice().reverse().map(l=>'<div class="loan"><div class="loanhead"><div><strong>'+esc(l.book)+'</strong><p>'+esc(l.reader)+' · '+esc(l.email)+'</p></div><span class="tag '+(l.status==="ready"||l.status==="returned"?"ok":l.status==="rejected"?"no":"")+'">'+labels[l.status]+'</span></div><div class="actions">'+(l.status==="ready"?'<button class="btn" onclick="advance('+l.id+',\'borrowed\')">Potvrdit vyzvednutí</button>':'')+(l.status==="borrowed"?'<button class="btn" onclick="advance('+l.id+',\'returned\')">Zaevidovat vrácení</button>':'')+(l.status==="requested"?'<button class="btn" onclick="advance('+l.id+',\'ready\')">Potvrdit příjem z MVS</button>':'')+(l.status==="returned"?'<button class="btn danger" onclick="removeLoan('+l.id+')">Odstranit žádost</button>':'')+'</div></div>').join(""):'<div class="empty">Zatím zde nejsou žádné žádosti.</div>';
+document.getElementById("countActive").textContent=loans.filter(l=>!["returned","rejected"].includes(l.status)).length;
+document.getElementById("countReady").textContent=loans.filter(l=>l.status==="ready").length;
+document.getElementById("countDone").textContent=loans.filter(l=>l.status==="returned").length;
+}
+function advance(id,status){const l=loans.find(x=>x.id===id);if(!l)return;l.status=status;save()}
+function removeLoan(id){const l=loans.find(x=>x.id===id);if(!l||l.status!=="returned")return;if(!confirm("Opravdu odstranit záznam o vrácené knize?"))return;loans=loans.filter(x=>x.id!==id);save()}
+document.getElementById("requestForm").addEventListener("submit",e=>{
+e.preventDefault();
+const reader=document.getElementById("reader").value.trim(),email=document.getElementById("email").value.trim(),book=books.find(b=>b.id===document.getElementById("book").value),msg=document.getElementById("formMessage");
+if(!e.target.reportValidity())return;
+if(!book){msg.innerHTML='<div class="notice error">Vyberte prosím knihu.</div>';return}
+const availabilityNow=availability(book);
+if(!availabilityNow.available){msg.innerHTML='<div class="notice error">Kniha „'+esc(book.title)+'“ není aktuálně dostupná. Žádost nebyla vytvořena.</div>';render();return}
+const status=book.local?"ready":"requested";
+loans.push({id:Date.now(),reader,email,book:book.title,source:book.local?"local":"mvs",status});
+save();
+msg.innerHTML='<div class="notice success">'+(status==="ready"?"Žádost byla vytvořena. Kniha je připravena k vyzvednutí.":"Žádost byla vytvořena a předána k vyřízení přes MVS.")+'</div>';
+e.target.reset();
+});
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Obnovit výchozí demonstrační data?")){loans=structuredClone(seed);save();document.getElementById("formMessage").innerHTML=""}});
+render();
+</script></body></html>
